@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c0b">
+  <meta name="description" content="A personal laboratory for mathematics, physics, and computer science.">
+  <title>Personal Laboratory — Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site" id="top">
+    <!-- CSS-only controls: no JavaScript is needed for theme or world selection. -->
+    <input class="visually-hidden" type="checkbox" id="theme-switch" aria-label="Toggle light theme">
+    <input class="visually-hidden" type="radio" name="world" id="world-math" checked>
+    <input class="visually-hidden" type="radio" name="world" id="world-physics">
+    <input class="visually-hidden" type="radio" name="world" id="world-computer">
+
+    <!-- The active scene changes when a world is selected. These are lightweight CSS animations. -->
+    <div class="ambient" aria-hidden="true">
+      <canvas id="world-canvas" class="world-canvas" aria-hidden="true"></canvas>
+      <div class="scene scene--math">
+        <span class="math-symbol symbol-1">∑</span>
+        <span class="math-symbol symbol-2">∂</span>
+        <span class="math-symbol symbol-3">∞</span>
+        <span class="math-symbol symbol-4">∫</span>
+        <span class="math-symbol symbol-5">π</span>
+        <span class="math-symbol symbol-6">λ</span>
+        <span class="math-equation equation-1">f(x) = x²</span>
+        <span class="math-equation equation-2">eⁱᶿ = cos θ + i sin θ</span>
+        <div class="math-orbit orbit-a"></div>
+        <div class="math-orbit orbit-b"></div>
+      </div>
+
+      <div class="scene scene--physics">
+        <div class="physics-grid"></div>
+        <div class="orbit orbit-one"><i></i></div>
+        <div class="orbit orbit-two"><i></i></div>
+        <div class="orbit orbit-three"><i></i></div>
+        <div class="gravity-core"></div>
+        <span class="physics-label physics-label-a">r = GM / c²</span>
+        <span class="physics-label physics-label-b">t → ∞</span>
+      </div>
+
+      <div class="scene scene--computer">
+        <pre class="ascii-shape">
+       .-=========-.
+      /  .-"""-.   \\
+     |  /  .-.  \\  |
+     | |  (   )  | |
+     |  \\  `-'  /  |
+      \\  `-----'  /
+       `-=======-'
+        </pre>
+        <pre class="ascii-stream stream-a">01001000 01000101
+00100000 01001100
+01101100 01001111
+10100101 01100001</pre>
+        <pre class="ascii-stream stream-b">{ node: 01 }
+  -> parse()
+  -> render()
+  -> repeat()</pre>
+        <span class="terminal-cursor">_</span>
+      </div>
+    </div>
+
+    <header class="topbar wrap">
+      <a class="brand" href="#top" aria-label="Personal Laboratory home">
+        <span class="brand-mark">[ ]</span>
+        <span>PERSONAL<span class="brand-muted">.LAB</span></span>
+      </a>
+
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#top">Home<span>01</span></a>
+        <a class="nav-link" href="#about">About<span>02</span></a>
+        <a class="nav-link" href="#worlds">Projects<span>03</span></a>
+        <a class="nav-link" href="#notes">Blog<span>04</span></a>
+      </nav>
+
+      <label class="theme-control" for="theme-switch" title="Switch light and dark themes">
+        <span class="theme-icon theme-icon-moon" aria-hidden="true">◐</span>
+        <span class="theme-control-text">THEME</span>
+        <span class="theme-track" aria-hidden="true"><span class="theme-knob"></span></span>
+      </label>
+    </header>
+
+    <main>
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> INDEPENDENTLY EXPLORING THE UNKNOWN</p>
+          <h1 id="hero-title">I build things<br>to understand <em>how</em><br>they work<span class="accent">.</span></h1>
+          <p class="hero-description">A personal laboratory at the intersection of mathematics, physics, and computer science. Ideas are better when you can see them move.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#worlds">Explore the worlds <span aria-hidden="true">↘</span></a>
+            <a class="button button-quiet" href="#about">A little about me <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="hero-footnote"><span class="tiny-rule"></span> THINK DEEPLY. BUILD SMALL. KEEP GOING.</div>
+        </div>
+
+
+      </section>
+
+      <section class="world-section wrap" id="worlds" aria-labelledby="worlds-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow section-kicker">CHOOSE YOUR POINT OF VIEW</p>
+            <h2 id="worlds-title">Three ways to look at the world<span class="accent">.</span></h2>
+          </div>
+          <p class="section-aside">Select a field to change the living background.</p>
+        </div>
+
+        <div class="world-grid">
+          <label class="world-card world-card-math" for="world-math">
+            <span class="card-top"><span class="card-number">01</span><span class="card-glyph">∑</span></span>
+            <span class="card-title">Mathematics</span>
+            <span class="card-description">Fractals, strange attractors, waves and the structures beneath them.</span>
+            <span class="card-bottom"><span>ENTER THE ABSTRACT</span><span class="card-arrow">↗</span></span>
+          </label>
+          <label class="world-card world-card-physics" for="world-physics">
+            <span class="card-top"><span class="card-number">02</span><span class="card-glyph">◉</span></span>
+            <span class="card-title">Physics</span>
+            <span class="card-description">Gravity, motion, fields and the strange behaviour of matter.</span>
+            <span class="card-bottom"><span>OBSERVE THE UNIVERSE</span><span class="card-arrow">↗</span></span>
+          </label>
+          <label class="world-card world-card-computer" for="world-computer">
+            <span class="card-top"><span class="card-number">03</span><span class="card-glyph">{ }</span></span>
+            <span class="card-title">Computer Science</span>
+            <span class="card-description">Algorithms, data structures and tiny systems that grow complex.</span>
+            <span class="card-bottom"><span>FOLLOW THE LOGIC</span><span class="card-arrow">↗</span></span>
+          </label>
+        </div>
+
+        <div class="simulation-console" aria-labelledby="simulation-title">
+          <div class="simulation-console-head">
+            <div class="simulation-copy">
+              <p class="eyebrow">ACTIVE SIMULATION <span class="simulation-status-dot"></span><span id="simulation-status">RUNNING</span></p>
+              <h3 id="simulation-title">Ulam Spiral</h3>
+              <p id="simulation-description">Prime numbers revealed on an expanding integer spiral. Each dot is calculated; brighter dots are prime numbers.</p>
+            </div>
+            <div class="simulation-actions">
+              <button class="simulation-control" id="simulation-pause" type="button">Pause</button>
+              <button class="simulation-control" id="simulation-reset" type="button">Restart</button>
+            </div>
+          </div>
+          <div id="simulation-options" class="simulation-options" role="group" aria-label="Choose an active simulation"></div>
+          <p class="simulation-hint">Choose a world above, then switch between its three live JavaScript experiments.</p>
+        </div>
+      </section>
+
+      <section class="about-strip wrap" id="about">
+        <p class="eyebrow">A WORK IN PROGRESS</p>
+        <div class="about-row">
+          <h2>Curiosity, made<br><em>visible.</em></h2>
+          <div class="about-copy">
+            <p>This is where I collect experiments, visual explanations, unfinished ideas, and things I make while learning. Not a finished universe — more like a notebook with the lights left on.</p>
+            <a class="text-link" href="#notes">Read the notebook <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="notes-section wrap" id="notes">
+        <div class="notes-heading"><p class="eyebrow">LATEST TRANSMISSIONS</p><span class="notes-count">NOTES / 00—03</span></div>
+        <a class="note-row" href="#notes"><span class="note-date">NOTE_001</span><span class="note-title">Why visualising an idea changes how you understand it</span><span class="note-arrow">↗</span></a>
+        <a class="note-row" href="#notes"><span class="note-date">NOTE_002</span><span class="note-title">Small rules, complex worlds</span><span class="note-arrow">↗</span></a>
+        <a class="note-row" href="#notes"><span class="note-date">NOTE_003</span><span class="note-title">Learning by building the thing</span><span class="note-arrow">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer wrap">
+      <a class="brand footer-brand" href="#top"><span class="brand-mark">[ ]</span><span>PERSONAL<span class="brand-muted">.LAB</span></span></a>
+      <span>BUILT WITH CURIOSITY <span class="accent">✳</span></span>
+      <a class="back-top" href="#top">BACK TO TOP ↑</a>
+    </footer>
+  </div>
+  <script src="script.js" defer></script>
+</body>
+</html>
