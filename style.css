@@ -1,0 +1,16 @@
+body {
+  background-color: #d6e4b7;
+  max-width: 720px;
+  margin: auto;
+  padding: 10px;
+}
+
+.top-nav {
+  text-align: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.my-name {
+  font-size: large;
+}
