@@ -15,10 +15,21 @@ body {
   gap: 8px;
 }
 
+.top-nav a {
+  text-decoration: none;
+  color: inherit;
+}
+
 .my-name {
   font-size: 40px;
   font-family: monospace;
   line-height: 1.1;
+}
+
+footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 0.9em;
 }
 
 html {
