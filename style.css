@@ -3,14 +3,44 @@ body {
   max-width: 720px;
   margin: auto;
   padding: 10px;
+  line-height: 1.6;
+  font-size: 20px;
 }
 
 .top-nav {
   text-align: center;
   display: flex;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .my-name {
-  font-size: large;
+  font-size: 40px;
+  font-family: monospace;
+  line-height: 1.1;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 12px 14px;
+    font-size: 17px;
+  }
+
+  .top-nav {
+    justify-content: center;
+    gap: 6px 16px;
+  }
+
+  .my-name {
+    font-size: 28px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
 }
